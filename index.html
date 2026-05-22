@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>เข้าสู่ระบบ - ระบบจัดการหอพักหญิง วีระพร</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 🌐 ลิงก์ดึงฟอนต์ Prompt จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- 👁️ แก้ไขจุดนี้: ใส่ลิงก์สำหรับดึงไอคอนดวงตาของ Font Awesome ตัวเต็มเสถียรที่สุดเรียบร้อยแล้ว -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+            display: flex; 
+            height: 100vh; 
+            background-color: #f3f4f6; /* สีพื้นหลังจางๆ */
+        }
+
+        /* 🔵 ฝั่งซ้าย: นำข้อความออกแล้วปรับให้รองรับการใส่รูปภาพ */
+        .left-side {
+            flex: 1.2; 
+            background: #1e3a8a; /* สีพื้นหลังสำรองระหว่างรอรูปโหลด */
+            overflow: hidden; /* บังคับไม่ให้รูปภาพล้นทะลุขอบกล่อง */
+            display: flex;
+        }
+
+        /* 🖼️ เพิ่มโค้ดควบคุมรูปภาพให้ยืดขยายเต็มฝั่งซ้ายพอดี */
+        .left-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* จัดสัดส่วนรูปอัตโนมัติให้เต็มพื้นที่และไม่เบี้ยว */
+        }
+
+        /* ⚪ ฝั่งขวา: พื้นที่ฟอร์มเข้าสู่ระบบ */
+        .right-side {
+            flex: 1; 
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;     
+            padding: 40px;
+        }
+
+        /* 🏷️ ตกแต่งหัวข้อข้อความ */
+        h2 {
+            color: #1e3a8a;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* 📦 กล่องควบคุมช่องกรอกข้อมูลและไอคอน */
+        .input-container {
+            position: relative; /* สั่งให้กล่องนี้เป็นหลักยึด เพื่อให้ดวงตามาลอยทับได้ */
+            margin: 8px 0;
+            width: 312px; /* ล็อกความกว้างให้เท่ากับปุ่มกดพอดี */
+        }
+
+        /* 📝 ตกแต่งกล่องกรอกข้อมูล */
+        input {
+            width: 100%; /* ให้ขยายเต็มความกว้างของกล่องควบคุม */
+            box-sizing: border-box; /* บังคับไม่ให้ขนาดบวมทะลุขอบ */
+            padding: 12px 45px 12px 15px; /* เว้นพื้นที่ด้านขวาไว้ 45px เพื่อไม่ให้ตัวหนังสือทับรูปดวงตา */
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        /* เมื่อคลิกขอบจะเป็นสีน้ำเงินไฮไลท์ */
+        input:focus {
+            outline: none;
+            border-color: #1e40af;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+        }
+
+        /* 👁️ จัดวางและปรับสีดวงตาให้อยู่ในช่องรหัสผ่านด้านขวา */
+        .password-icon {
+            position: absolute;
+            right: 15px; /* ชิดขอบขวาเข้ามา 15px */
+            top: 50%;    /* จัดให้อยู่กึ่งกลางแนวตั้งพอดี */
+            transform: translateY(-50%);
+            color: #9ca3af; /* สีเทาจางๆ */
+            cursor: pointer;
+        }
+
+        .password-icon:hover {
+            color: #4b5563; /* นำเมาส์มาชี้แล้วสีจะเข้มขึ้น */
+        }
+
+        /* 🔘 ตกแต่งปุ่มกด */
+        button {
+            width: 312px; 
+            padding: 12px;
+            margin-top: 15px;
+            background-color: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* 🔗 ตกแต่งข้อความลืมรหัสผ่าน */
+        .forgot-password-box {
+            width: 312px; 
+            text-align: right; 
+            margin-top: 20px; 
+        }
+
+        .forgot-password-box a {
+            color: #6b7280; 
+            font-size: 15px;
+            text-decoration: none; 
+            transition: color 0.2s;
+        }
+
+        .forgot-password-box a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+        /* 📱 สไตล์สำหรับหน้าจอมือถือ (เมื่อหน้าจอมีความกว้างน้อยกว่า 768 พิกเซล) */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column; /* เปลี่ยนจากเรียงแนวนอน (ซ้าย-ขวา) เป็นแนวตั้ง (บน-ล่าง) */
+                height: auto; /* ให้ความสูงยืดตามจริง ไม่ล็อกเต็มหน้าจอ */
+            }
+
+            /* 🔵 ฝั่งรูปภาพ (จะย้ายไปอยู่ด้านบนแทน) */
+            .left-side {
+                flex: none; /* ยกเลิกการแชร์พื้นที่ครึ่งจอ */
+                width: 100%; /* ขยายเต็มความกว้างหน้าจอมือถือ */
+                height: 250px; /* จำกัดความสูงของรูปตึกไว้พอสวยงาม */
+            }
+
+            /* ⚪ ฝั่งกล่องข้อมูลเข้าสู่ระบบ (จะย้ายมาอยู่ด้านล่างรูป) */
+            .right-side {
+                flex: none; /* ยกเลิกการแชร์พื้นที่ครึ่งจอ */
+                width: 100%; /* ขยายเต็มความกว้าง */
+                padding: 30px 20px; /* ลดระยะขอบรอบๆ เพื่อไม่ให้บีบกล่องตรงกลาง */
+                box-sizing: border-box; /* ป้องกันกล่องบวมทะลุขอบมือถือ */
+            }
+            
+            /* ปรับขนาดตัวหนังสือให้เล็กลงนิดนึงเพื่อให้รับกับหน้าจอมือถือ */
+            h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="left-side">
+        <!-- 🔵 กล่องฝั่งซ้าย: ใส่รูปภาพตึกหอพัก -->
+    <div class="left-side">
+        <img src="dorm.jpg" alt="ตึกหอพักหญิง วีระพร">
+    </div>
+
+    <div class="right-side">
+        <h2>ระบบจัดการหอพักหญิง วีระพร</h2>
+        <form onsubmit="return false;"> 
+            
+            <!-- ช่องกรอก Username -->
+            <div class="input-container">
+                <input type="text" placeholder="Username">
+            </div>
+            
+            <!-- ช่องกรอก Password พร้อมปุ่มดวงตา -->
+            <div class="input-container">
+                <input type="password" id="passwordField" placeholder="Password">
+                <!-- แทรกรูปไอคอนดวงตาคลาส fa-eye ตรงนี้ครับ -->
+                <i class="fa-regular fa-eye password-icon" id="togglePasswordIcon"></i>
+            </div>
+
+            <button type="submit">เข้าสู่ระบบ</button>
+            
+            <div class="forgot-password-box">
+                <a href="#">ลืมรหัสผ่านคลิกที่นี่</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // 1. ประกาศตัวแปรดึงข้อมูลจากหน้าเว็บ (ประกาศครั้งเดียวใช้ได้ทั้งไฟล์)
+        const passwordField = document.getElementById('passwordField');
+        const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+        const loginForm = document.querySelector('form');
+        const usernameInput = document.querySelector('input[type="text"]');
+
+        // 👁️ 2. ระบบคลิกที่รูปดวงตาเพื่อเปิด-ปิดการเห็นรหัสผ่าน (ใส่เครื่องหมายปิดลูปครบถ้วนแล้ว)
+        togglePasswordIcon.addEventListener('click', function () {
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text'; // เปิดให้เห็นตัวหนังสือ
+                togglePasswordIcon.classList.remove('fa-eye'); 
+                togglePasswordIcon.classList.add('fa-eye-slash'); 
+            } else {
+                passwordField.type = 'password'; // ซ่อนรหัสผ่านให้เป็นจุดดำ
+                togglePasswordIcon.classList.remove('fa-eye-slash');
+                togglePasswordIcon.classList.add('fa-eye');
+            }
+        }); // 👈 บรรทัดนี้ก่อนหน้านี้หายไป ผมเติมให้แล้วครับ
+
+        // 🔘 3. ระบบดักจับเหตุการณ์เมื่อผู้ใช้งานกดปุ่ม "เข้าสู่ระบบ"
+        loginForm.addEventListener('submit', function (event) {
+            // ป้องกันไม่ให้หน้าเว็บรีเฟรชตัวเองล้างข้อมูลออก
+            event.preventDefault(); 
+
+            // ดึงข้อความที่ผู้ใช้พิมพ์เข้ามาในช่อง (ลบช่องว่างส่วนเกินออก)
+            const usernameValue = usernameInput.value.trim();
+            const passwordValue = passwordField.value.trim();
+
+            // ตรวจสอบเงื่อนไขที่ 1: ถ้าผู้ใช้ลืมกรอกช่องใดช่องหนึ่ง
+            if (usernameValue === "" || passwordValue === "") {
+                alert("❌ กรุณากรอกชื่อผู้ใช้งานและรหัสผ่านให้ครบถ้วน");
+            } 
+            // ตรวจสอบเงื่อนไขที่ 2: ลองสมมุติรหัสผ่านที่ถูกต้อง (ตัวอย่าง: admin / 1234)
+            else if (usernameValue === "admin" && passwordValue === "1234") {
+                alert("🎉 ยินดีต้อนรับเข้าสู่ระบบจัดการหอพักหญิง วีระพร");
+            } 
+            // ตรวจสอบเงื่อนไขที่ 3: ถ้ากรอกข้อมูลครบแต่รหัสไม่ถูกต้อง
+            else {
+                alert("❌ ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+            }
+        });
+    </script>
+
+</body>
+</html>
